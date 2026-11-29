@@ -15,10 +15,12 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h1>
-        {description ? <p className="mt-1 text-sm text-slate-600">{description}</p> : null}
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
+        {description ? (
+          <p className="mt-1.5 max-w-3xl text-base leading-7 text-slate-600">{description}</p>
+        ) : null}
       </div>
       {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
     </div>
@@ -30,7 +32,7 @@ export function ErrorBanner({ error }: { error: unknown }) {
   return (
     <div
       role="alert"
-      className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+      className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 shadow-control"
     >
       <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
       <span>{errorMessage(error)}</span>
@@ -144,7 +146,7 @@ export function ConfirmDialog({
 export function OneTimeSecret({ label, value }: { label: string; value: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="rounded-md border border-amber-300 bg-amber-50 p-3">
+    <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 shadow-control">
       <p className="text-xs font-medium text-amber-900">{label}</p>
       <div className="mt-2 flex items-center gap-2">
         <code className="flex-1 break-all rounded bg-white px-2 py-1 font-mono text-sm">

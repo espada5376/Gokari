@@ -4,14 +4,14 @@ import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '../../lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 active:translate-y-px active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        default: 'bg-brand-600 text-white hover:bg-brand-700',
-        outline: 'border border-slate-300 bg-white hover:bg-slate-100',
+        default: 'bg-brand-600 text-white shadow-control hover:bg-brand-700 hover:shadow-surface',
+        outline: 'border border-slate-300 bg-white shadow-control hover:bg-slate-100 hover:shadow-surface',
         ghost: 'hover:bg-slate-100',
-        destructive: 'bg-red-600 text-white hover:bg-red-700',
+        destructive: 'bg-red-600 text-white shadow-control hover:bg-red-700 hover:shadow-surface',
         link: 'text-brand-700 underline-offset-4 hover:underline',
       },
       size: {

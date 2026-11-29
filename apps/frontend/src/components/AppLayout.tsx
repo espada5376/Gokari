@@ -51,9 +51,9 @@ function NavSection({
   onNavigate: () => void;
 }) {
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5">
       {title ? (
-        <p className="px-3 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <p className="px-3 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
           {title}
         </p>
       ) : null}
@@ -65,7 +65,7 @@ function NavSection({
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium',
+              'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium leading-5',
               isActive ? 'bg-brand-50 text-brand-800' : 'text-slate-600 hover:bg-slate-100',
             )
           }
@@ -99,7 +99,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[240px_1fr]">
+    <div className="min-h-screen lg:grid lg:grid-cols-[256px_1fr]">
       <aside className="hidden border-r border-slate-200 bg-white lg:block">{sidebar}</aside>
       {open ? (
         <div className="fixed inset-0 z-40 lg:hidden">
@@ -108,7 +108,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             onClick={() => setOpen(false)}
             aria-hidden
           />
-          <aside className="absolute inset-y-0 left-0 w-64 overflow-y-auto bg-white shadow-xl">
+          <aside className="absolute inset-y-0 left-0 w-64 overflow-y-auto bg-white shadow-raised">
             <Button
               variant="ghost"
               size="icon"
@@ -123,7 +123,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
         </div>
       ) : null}
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-5 shadow-control backdrop-blur">
           <Button
             variant="ghost"
             size="icon"
@@ -145,7 +145,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             </Button>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">{children}</main>
+        <main className="mx-auto w-full max-w-7xl flex-1 p-5 sm:p-7">{children}</main>
       </div>
     </div>
   );

@@ -2,6 +2,13 @@
 
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5rem;
+  --shadow-control: 0 1px 2px rgb(15 23 42 / 0.06), 0 2px 5px rgb(15 23 42 / 0.04);
+  --shadow-surface: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 30px rgb(15 23 42 / 0.045);
+  --shadow-raised: 0 4px 10px rgb(15 23 42 / 0.06), 0 20px 48px rgb(15 23 42 / 0.14);
   --color-brand-50: #eef6f3;
   --color-brand-100: #d5ebe2;
   --color-brand-600: #1f7a5a;
@@ -14,11 +21,11 @@
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply bg-slate-50 text-slate-900 antialiased leading-relaxed;
 }
 
-/* Focus toujours visible (WCAG 2.1 AA, 14.11) */
-:focus-visible {
+/* Le contour reste visible sur les contrôles interactifs hors champs de saisie. */
+:focus-visible:not(input):not(textarea):not(select) {
   outline: 2px solid var(--color-brand-600);
   outline-offset: 2px;
 }

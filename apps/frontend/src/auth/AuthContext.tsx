@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react';
+import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { api, setCsrfToken, UNAUTHENTICATED_EVENT } from '../lib/api';
 import type { SessionInfo } from '../lib/types';
@@ -17,6 +18,7 @@ const KEY = ['auth', 'me'];
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const query = useQuery({
     queryKey: KEY,
     queryFn: ({ signal }) => api.get<SessionInfo>('/auth/me', signal),
@@ -63,9 +65,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // locale sans attendre le réseau. Cela redirige aussi depuis les étapes
         // intermédiaires (mot de passe et MFA) si le serveur ne répond pas.
         const logoutRequest = api.post('/auth/logout');
-        queryClient.clear();
+        queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== KEY[0] });
         setCsrfToken(undefined);
         queryClient.setQueryData<SessionInfo>(KEY, { authenticated: false });
+        navigate('/connexion', { replace: true });
 
         try {
           await logoutRequest;
@@ -78,7 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       },
     }),
-    [query.data, query.isLoading, queryClient, setSession],
+    [query.data, query.isLoading, queryClient, setSession, navigate],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

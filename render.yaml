@@ -1,0 +1,51 @@
+# Blueprint Render — PRÉPRODUCTION (registre 5.2).
+# La production se crée par un blueprint distinct après validation humaine.
+databases:
+  - name: gokari-preprod-db
+    databaseName: gokari
+    user: gokari
+    plan: basic-256mb
+    region: frankfurt
+    postgresMajorVersion: '16'
+
+services:
+  - type: web
+    name: gokari-preprod-api
+    runtime: node
+    region: frankfurt
+    plan: starter
+    branch: main
+    autoDeploy: true
+    rootDir: .
+    buildCommand: npm ci && npm run build:shared && npm run build -w @gokari/backend
+    # Migrations explicites avant la nouvelle version (registre 5.5) ; échec => déploiement interrompu.
+    preDeployCommand: npm run db:migrate -w @gokari/backend
+    startCommand: npm run start -w @gokari/backend
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_ENV
+        value: preproduction
+      - key: NODE_VERSION
+        value: '22'
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gokari-preprod-db
+          property: connectionString
+      - key: DATABASE_SSL
+        value: 'false'
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: MFA_ENCRYPTION_KEY
+        sync: false # 32 octets base64, à saisir dans le tableau de bord Render
+      - key: FRONTEND_ORIGINS
+        sync: false # ex. https://gokari-preprod.pages.dev
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: TRUST_PROXY
+        value: '1'
+      - key: SENTRY_DSN
+        sync: false

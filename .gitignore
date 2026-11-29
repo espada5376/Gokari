@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.admin-initial-credentials.env
+.temporary-credentials.jsonl
+*.log
+.DS_Store
+playwright-report/
+test-results/
+.vite/
+.concord/
+concord.db

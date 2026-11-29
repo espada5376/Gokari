@@ -1,0 +1,38 @@
+{
+  "name": "gokari",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GOKARI — gestion professionnelle des stocks (MVP)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @gokari/shared",
+    "build": "npm run build:shared && npm run build -w @gokari/backend && npm run build -w @gokari/frontend",
+    "dev:backend": "npm run build:shared && npm run dev -w @gokari/backend",
+    "dev:frontend": "npm run dev -w @gokari/frontend",
+    "db:migrate": "npm run build:shared && npm run db:migrate -w @gokari/backend",
+    "db:seed": "npm run db:seed -w @gokari/backend",
+    "admin:init": "npm run admin:init -w @gokari/backend --",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build:shared && npm run test --workspaces --if-present",
+    "test:e2e": "npm run test:e2e -w @gokari/frontend"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.2"
+  }
+}

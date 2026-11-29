@@ -59,14 +59,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await queryClient.invalidateQueries({ queryKey: KEY });
       },
       logout: async () => {
-        try {
-          await api.post('/auth/logout');
-        } catch (error) {
-          toast.error(error instanceof Error ? error.message : 'La déconnexion a échoué.');
-          return;
-        }
+        // Lance la requête avant d'effacer le jeton CSRF, puis ferme la session
+        // locale sans attendre le réseau. Cela redirige aussi depuis les étapes
+        // intermédiaires (mot de passe et MFA) si le serveur ne répond pas.
+        const logoutRequest = api.post('/auth/logout');
         queryClient.clear();
-        setSession({ authenticated: false });
+        setCsrfToken(undefined);
+        queryClient.setQueryData<SessionInfo>(KEY, { authenticated: false });
+
+        try {
+          await logoutRequest;
+        } catch (error) {
+          toast.error(
+            error instanceof Error
+              ? `Session fermée dans cette fenêtre, mais la déconnexion serveur a échoué : ${error.message}`
+              : 'Session fermée dans cette fenêtre, mais la déconnexion serveur a échoué.',
+          );
+        }
       },
     }),
     [query.data, query.isLoading, queryClient, setSession],

@@ -101,11 +101,11 @@ Crée ensuite le premier compte ADMIN. Remplace le nom de l’entreprise et le n
 npm run admin:init -- --company "Ma Boutique" --username admin --full-name "Prénom Nom"
 ```
 
-La commande affiche un mot de passe temporaire **une seule fois**, valable 24 heures. Note-le dans un endroit sûr pour la première connexion. Cette initialisation ne peut être exécutée qu’une fois sur une même base.
+La commande affiche le mot de passe temporaire **une seule fois**. Pour l’ADMIN initial, il est valable 24 heures et autorise au maximum trois connexions réussies ; il est invalidé dès qu’il est remplacé par le mot de passe définitif. Note-le dans un endroit sûr. Cette initialisation ne peut être exécutée qu’une fois sur une même base.
 
 En environnement local (`APP_ENV=local`), le premier mot de passe temporaire généré crée le fichier `.temporary-credentials.jsonl` à la racine du projet. Il conserve ensuite les mots de passe temporaires créés par `admin:init`, lors de la création d’un compte gestionnaire ou d’une réinitialisation. Le fichier est ignoré par Git. Sous Linux, il est créé avec les permissions `600`. Sous Windows, il hérite des autorisations NTFS du dossier du projet : garde le projet dans un dossier privé de ton compte Windows. Pour consulter son contenu depuis la racine du dépôt, ouvre-le dans un éditeur, exécute `less .temporary-credentials.jsonl` sous Linux ou `Get-Content .temporary-credentials.jsonl` dans PowerShell. Il contient les mots de passe en clair : protège ta session système et ne partage pas ce fichier.
 
-Les mots de passe temporaires expirent après 24 heures et deviennent inutilisables dès leur première connexion réussie. Le fichier conserve leur entrée pour consultation, mais il ne contient jamais les mots de passe définitifs. Dans les autres environnements, aucun fichier d’identifiants n’est créé automatiquement.
+Les mots de passe temporaires des comptes gestionnaires expirent après 24 heures et deviennent inutilisables dès leur première connexion réussie. Le mot de passe temporaire de l’ADMIN initial autorise jusqu’à trois connexions réussies dans ce délai. Le fichier conserve leur entrée pour consultation, mais il ne contient jamais les mots de passe définitifs. Dans les autres environnements, aucun fichier d’identifiants n’est créé automatiquement.
 
 ## Lancer GOKARI
 

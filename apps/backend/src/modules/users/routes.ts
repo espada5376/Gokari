@@ -218,6 +218,7 @@ usersRouter.post('/:id/reset-password', async (req, res) => {
         must_change_password: true,
         temp_password_expires_at: temp.expiresAt,
         temp_password_used_at: null,
+        temp_password_use_count: 0,
       })
       .returning(USER_COLUMNS);
     const revoked = await endUserSessions(trx, id, 'PASSWORD_RESET');

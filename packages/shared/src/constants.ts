@@ -64,6 +64,8 @@ export const PREDEFINED_UNITS = [
 
 export const DEFAULT_TIMEZONE = 'Africa/Lome';
 export const CURRENCY = 'XOF';
+/** Nombre maximal de connexions avec le mot de passe temporaire initial de l'ADMIN. */
+export const ADMIN_TEMP_PASSWORD_MAX_USES = 3;
 
 export const PAGINATION = { defaultLimit: 20, maxLimit: 100 } as const;
 export const EXPORT_MAX_ROWS = 10_000;

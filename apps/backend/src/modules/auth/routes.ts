@@ -1,5 +1,6 @@
 import { Router, type Request } from 'express';
 import {
+  ADMIN_TEMP_PASSWORD_MAX_USES,
   ERROR_CODES,
   LOGIN_RATE_LIMIT,
   changePasswordSchema,
@@ -113,18 +114,36 @@ authRouter.post('/login', async (req, res) => {
     const expired =
       user.temp_password_expires_at &&
       new Date(user.temp_password_expires_at).getTime() < Date.now();
-    if (expired || user.temp_password_used_at) {
+    const maxUses = user.role === 'ADMIN' ? ADMIN_TEMP_PASSWORD_MAX_USES : 1;
+    if (expired) {
       return refuse(
-        expired ? 'TEMPORARY_PASSWORD_EXPIRED' : 'TEMPORARY_PASSWORD_ALREADY_USED',
+        'TEMPORARY_PASSWORD_EXPIRED',
         new AppError(
           401,
           ERROR_CODES.TEMPORARY_PASSWORD_EXPIRED,
-          'Ce mot de passe temporaire a expiré ou a déjà été utilisé. Contactez l’administrateur pour en obtenir un nouveau.',
+          'Ce mot de passe temporaire a expiré. Contactez l’administrateur pour en obtenir un nouveau.',
         ),
       );
     }
-    // Usage unique (3.4.2) : le mot de passe temporaire est consommé dès cette connexion.
-    await k('users').where({ id: user.id }).update({ temp_password_used_at: k.fn.now() });
+    // Incrément atomique : les connexions simultanées ne peuvent pas dépasser la limite.
+    const consumed = await k('users')
+      .where({ id: user.id, password_hash: user.password_hash, must_change_password: true })
+      .where('temp_password_use_count', '<', maxUses)
+      .update({
+        temp_password_use_count: k.raw('temp_password_use_count + 1'),
+        temp_password_used_at: k.fn.now(),
+      })
+      .returning('id');
+    if (!consumed.length) {
+      return refuse(
+        'TEMPORARY_PASSWORD_USE_LIMIT_REACHED',
+        new AppError(
+          401,
+          ERROR_CODES.TEMPORARY_PASSWORD_EXPIRED,
+          'Ce mot de passe temporaire a expiré ou a atteint sa limite de connexions. Contactez l’administrateur pour en obtenir un nouveau.',
+        ),
+      );
+    }
   }
 
   await regenerateSession(req);
@@ -243,6 +262,7 @@ authRouter.post(
           must_change_password: false,
           temp_password_expires_at: null,
           temp_password_used_at: null,
+          temp_password_use_count: 0,
         })
         .returning(['role', 'mfa_enabled', 'must_change_password']);
       const revoked = await endUserSessions(trx, userId, 'PASSWORD_CHANGED', req.sessionID);

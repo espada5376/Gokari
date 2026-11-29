@@ -73,14 +73,36 @@ describe('authentification, MFA et rôles', () => {
   });
 
   it('crée un GESTIONNAIRE avec mot de passe temporaire à usage unique', async () => {
-    const manager = await createAndLoginManager(admin, 'ama.k');
-    const me = await manager.agent.get('/api/v1/auth/me').expect(200);
+    const created = await mutate(admin, 'post', '/api/v1/users')
+      .send({ fullName: 'Gestionnaire Test', username: 'ama.k' })
+      .expect(201);
+    const agent = request.agent(app);
+    const login = await agent
+      .post('/api/v1/auth/login')
+      .set('X-Requested-With', 'GOKARI')
+      .send({ username: 'ama.k', password: created.body.data.temporaryPassword })
+      .expect(200);
+
+    const reuseBeforeChange = await request(app)
+      .post('/api/v1/auth/login')
+      .set('X-Requested-With', 'GOKARI')
+      .send({ username: 'ama.k', password: created.body.data.temporaryPassword });
+    expect(reuseBeforeChange.status).toBe(401);
+
+    const password = 'nouvelle phrase de passe ama.k';
+    await agent
+      .post('/api/v1/auth/password/change')
+      .set('X-Requested-With', 'GOKARI')
+      .set('X-CSRF-Token', login.body.data.csrfToken)
+      .send({ currentPassword: created.body.data.temporaryPassword, newPassword: password })
+      .expect(200);
+    const me = await agent.get('/api/v1/auth/me').expect(200);
     expect(me.body.data.stage).toBe('FULL');
-    // Le mot de passe temporaire ne fonctionne plus.
+    // Le mot de passe temporaire reste invalide après changement.
     const reuse = await request(app)
       .post('/api/v1/auth/login')
       .set('X-Requested-With', 'GOKARI')
-      .send({ username: 'ama.k', password: manager.temporaryPassword });
+      .send({ username: 'ama.k', password: created.body.data.temporaryPassword });
     expect(reuse.status).toBe(401);
   });
 
@@ -162,5 +184,32 @@ describe('authentification, MFA et rôles', () => {
     });
     // Le pas suivant peut déjà avoir été consommé : 200 ou code refusé (anti-rejeu).
     expect([200, 401]).toContain(res.status);
+  });
+
+  it('autorise trois connexions concurrentes avec le mot de passe temporaire initial de l’ADMIN', async () => {
+    await db()('users')
+      .where({ id: admin.userId })
+      .update({
+        must_change_password: true,
+        temp_password_expires_at: new Date(Date.now() + 60_000),
+        temp_password_used_at: null,
+        temp_password_use_count: 0,
+      });
+
+    const attempts = await Promise.all(
+      Array.from({ length: 4 }, () =>
+        request(app)
+          .post('/api/v1/auth/login')
+          .set('X-Requested-With', 'GOKARI')
+          .send({ username: 'admin', password: ADMIN_PASSWORD }),
+      ),
+    );
+
+    expect(attempts.map((response) => response.status).sort()).toEqual([200, 200, 200, 401]);
+    expect(attempts.find((response) => response.status === 401)?.body.error.code).toBe(
+      'TEMPORARY_PASSWORD_EXPIRED',
+    );
+    const user = await db()('users').where({ id: admin.userId }).first();
+    expect(user.temp_password_use_count).toBe(3);
   });
 });

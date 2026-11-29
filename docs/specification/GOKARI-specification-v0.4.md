@@ -401,11 +401,12 @@ Les mots de passe temporaires :
 
 - Sont générés de manière cryptographiquement aléatoire.
 - Expirent après 24 heures.
-- Ne peuvent être utilisés qu'une seule fois.
+- Pour un compte GESTIONNAIRE créé ou réinitialisé par l'ADMIN, ne peuvent être utilisés qu'une seule fois.
+- Pour le mot de passe initial de l'ADMIN, peuvent être utilisés lors de trois connexions réussies au maximum ; ils expirent après la troisième.
 - Ne sont jamais stockés en clair.
 - Doivent être remplacés obligatoirement à la première connexion.
 
-Le mot de passe temporaire est présenté à l'ADMIN une seule fois immédiatement après sa génération.
+Le mot de passe temporaire initial de l'ADMIN est présenté une seule fois immédiatement après son initialisation. Son remplacement par un mot de passe définitif l'invalide immédiatement, même si les trois connexions n'ont pas été utilisées.
 
 Sa transmission à l'utilisateur concerné s'effectue par un canal externe sécurisé.
 
@@ -413,7 +414,7 @@ Aucun service intégré d'envoi d'email ou de SMS n'est prévu dans le MVP.
 
 Si le mot de passe temporaire est perdu après son affichage, l'ADMIN doit en générer un nouveau. L'ancien devient immédiatement invalide.
 
-Le nouveau mot de passe temporaire est affiché une seule fois et conserve les mêmes règles d'expiration et d'utilisation unique.
+Le nouveau mot de passe temporaire est affiché une seule fois et expire après 24 heures ; il reste à usage unique pour les comptes GESTIONNAIRE.
 
 Si un mot de passe temporaire expire, l'utilisateur doit contacter l'ADMIN pour en obtenir un nouveau.
 

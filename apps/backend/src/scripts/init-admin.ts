@@ -10,6 +10,7 @@
  * - événements d'audit sans aucun secret.
  */
 import {
+  ADMIN_TEMP_PASSWORD_MAX_USES,
   DEFAULT_TIMEZONE,
   PREDEFINED_UNITS,
   TEMP_PASSWORD_TTL_MS,
@@ -121,7 +122,7 @@ async function main() {
   console.log('\nInstallation GOKARI initialisée.');
   console.log(`  ADMIN : ${result.user.username}`);
   console.log(
-    `  Mot de passe temporaire (affiché une seule fois, valable 24 h) : ${temporaryPassword}`,
+    `  Mot de passe temporaire (affiché une seule fois, valable 24 h et ${ADMIN_TEMP_PASSWORD_MAX_USES} connexions réussies) : ${temporaryPassword}`,
   );
   console.log(
     '  À la première connexion : changement du mot de passe puis configuration du MFA TOTP.\n',

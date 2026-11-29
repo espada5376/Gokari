@@ -3,7 +3,7 @@
  *
  *   npm run admin:init -- --company "Ma Boutique" --username admin --full-name "Prénom Nom"
  *
- * - refuse toute exécution si l'installation est déjà initialisée ;
+ * - ne modifie rien et journalise si l'installation est déjà initialisée ;
  * - transaction unique + verrou consultatif : aucune initialisation partielle ni concurrente ;
  * - mot de passe temporaire aléatoire affiché UNE SEULE FOIS sur la sortie standard ;
  * - changement du mot de passe puis configuration TOTP imposés à la première connexion ;
@@ -105,10 +105,9 @@ async function main() {
       result: 'REFUSED',
       details: { reason: 'ALREADY_INITIALIZED' },
     });
-    console.error(
-      'Refus : cette installation est déjà initialisée. Aucune donnée n’a été modifiée.',
+    console.log(
+      'Information : cette installation est déjà initialisée. Aucune donnée n’a été modifiée ; le démarrage peut continuer.',
     );
-    process.exitCode = 2;
     return;
   }
 

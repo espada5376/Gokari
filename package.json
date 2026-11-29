@@ -2,7 +2,7 @@
   "name": "gokari",
   "version": "0.1.0",
   "private": true,
-  "description": "GOKARI — gestion professionnelle des stocks (MVP)",
+  "description": "GOKARI — application web de gestion professionnelle des stocks (MVP)",
   "workspaces": [
     "packages/*",
     "apps/*"

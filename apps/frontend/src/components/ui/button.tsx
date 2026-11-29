@@ -9,7 +9,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-brand-600 text-white shadow-control hover:bg-brand-700 hover:shadow-surface',
-        outline: 'border border-slate-300 bg-white shadow-control hover:bg-slate-100 hover:shadow-surface',
+        outline:
+          'border border-slate-300 bg-white shadow-control hover:bg-slate-100 hover:shadow-surface',
         ghost: 'hover:bg-slate-100',
         destructive: 'bg-red-600 text-white shadow-control hover:bg-red-700 hover:shadow-surface',
         link: 'text-brand-700 underline-offset-4 hover:underline',

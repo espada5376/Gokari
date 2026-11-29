@@ -56,7 +56,10 @@ export function LoginPage() {
             <p className="mt-1 text-sm text-slate-600">Connectez-vous à votre espace de gestion.</p>
           </div>
           {session?.sessionExpired ? (
-            <p role="status" className="rounded-lg bg-amber-50 px-3 py-2.5 text-sm leading-5 text-amber-900">
+            <p
+              role="status"
+              className="rounded-lg bg-amber-50 px-3 py-2.5 text-sm leading-5 text-amber-900"
+            >
               Votre session a expiré. Reconnectez-vous ; toute opération non confirmée n’a pas été
               enregistrée.
             </p>

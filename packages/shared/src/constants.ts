@@ -72,6 +72,6 @@ export const EXPORT_MAX_ROWS = 10_000;
 
 export const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
 export const SESSION_ABSOLUTE_TIMEOUT_MS = 12 * 60 * 60 * 1000;
-export const TEMP_PASSWORD_TTL_MS = 24 * 60 * 60 * 1000;
+export const TEMP_PASSWORD_TTL_MS = 72 * 60 * 60 * 1000;
 export const LOGIN_RATE_LIMIT = { maxFailures: 30, windowMs: 15 * 60 * 1000 } as const;
 export const RECOVERY_CODES_COUNT = 10;
